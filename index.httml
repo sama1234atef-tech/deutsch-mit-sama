@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Deutsch mit Sama — منهج A1 تفاعلي</title>
+  <meta name="description" content="منهج ألماني مستوى A1 — دروس كلمات، جمل، قواعد، تمارين ونطق صوتي. صفحة HTML+CSS+JS جاهزة للنشر." />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--black:#000;--red:#dd0000;--gold:#ffcc00;--bg:#050505;--card:#0f0f10;--text:#f3f3f3;--muted:#9f9f9f;--accent:#ffcc00;--radius:12px}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Cairo',system-ui,Arial;background:linear-gradient(180deg,#040404,#0c0c0c);color:var(--text)}
+    a{color:var(--accent)}
+    .container{width:min(1100px,95%);margin:18px auto}
+    .flag{height:8px;background:linear-gradient(90deg,var(--black) 0 33.33%, var(--red) 33.33% 66.66%, var(--gold) 66.66% 100%);border-radius:6px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(180deg,var(--black),var(--red) 50%,var(--gold));box-shadow:0 8px 30px rgba(0,0,0,.6)}
+    nav{display:flex;gap:10px;align-items:center}
+    nav button{background:#111;border:1px solid #222;padding:10px 12px;border-radius:999px;color:var(--text);cursor:pointer}
+    main{display:grid;grid-template-columns:1fr 340px;gap:18px;margin-top:14px}
+    .card{background:var(--card);border-radius:var(--radius);padding:14px;border:1px solid #1a1a1a}
+    h1,h2,h3{margin:6px 0}
+    .muted{color:var(--muted)}
+    .modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .module{padding:12px;border-radius:10px;background:linear-gradient(180deg,#0b0b0b,#101010);border:1px solid #222;cursor:pointer}
+    .module h4{margin:0}
+    .lesson-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .lesson{padding:10px;border-radius:10px;background:#0b0b0b;border:1px solid #222;cursor:pointer}
+    .controls{display:flex;gap:8px;margin-top:10px}
+    input[type=search]{flex:1;padding:10px;border-radius:10px;border:1px solid #222;background:#090909;color:var(--text)}
+    .vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+    .vcard{padding:10px;border-radius:8px;background:linear-gradient(180deg,#0a0a0a,#0f0f0f);border:1px solid #222}
+    .vcard .de{font-weight:800;font-size:16px}
+    .vcard .ar{color:var(--muted);margin-top:6px}
+    .flash{display:flex;gap:8px;margin-top:10px}
+    .flash .card{flex:1}
+    .flip-inner{height:140px;border-radius:10px;background:#070707;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;cursor:pointer;perspective:900px;position:relative}
+    .flip-inner .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:10px;backface-visibility:hidden;padding:10px}
+    .flip-inner .back{transform:rotateY(180deg);background:#0d0d0d}
+    .flip-inner.flipped{transform:rotateY(180deg)}
+    .choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+    .choice{padding:10px;border-radius:8px;border:1px solid #222;background:#0b0b0b;cursor:pointer}
+    .choice.correct{outline:3px solid rgba(0,200,0,.12)}
+    .choice.wrong{outline:3px solid rgba(200,0,0,.12)}
+    .progress{display:flex;gap:8px;align-items:center}
+    .progress-bar{height:12px;background:#111;border-radius:999px;flex:1;overflow:hidden}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:0%}
+    footer{margin-top:18px;color:var(--muted);font-size:14px}
+    @media (max-width:980px){main{grid-template-columns:1fr} .brand .title{display:none}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="flag"></div>
+    <header>
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <div style="font-weight:800;font-family:'Montserrat'">Deutsch <span style="color:var(--gold)">mit</span> Sama</div>
+          <div class="muted">منهج مستوى A1 — دروس، تمارين ونطق</div>
+        </div>
+      </div>
+      <nav>
+        <button id="downloadBtn">تحميل HTML</button>
+        <button id="exportProgress">تصدير تقدمي</button>
+        <button id="toggleDir">RTL / LTR</button>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <div class="card">
+          <h1>منهج A1 — الوحدات</h1>
+          <p class="muted">اختاري وحدة تبدأي منها. كل وحدة مقسمة لعدة دروس: كلمات، جمل، قواعد، وتمارين.</p>
+
+          <div class="modules" id="modules"></div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card" id="lessonArea" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h2 id="lessonTitle">عنوان الدرس</h2>
+              <div class="muted" id="lessonSub">وصف الدرس</div>
+            </div>
+            <div class="progress" style="width:320px">
+              <div class="muted">تقدّم</div>
+              <div class="progress-bar" aria-hidden>
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <div id="progressText" class="muted">0%</div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <input type="search" id="search" placeholder="ابحثي في كلمات الدرس..." />
+            <select id="viewMode"><option value="vocab">كلمات</option><option value="phrases">جمل</option><option value="grammar">قواعد</option><option value="quiz">تمرين</option></select>
+            <button id="resetLesson">إعادة الدرس</button>
+          </div>
+
+          <div id="content" style="margin-top:12px"></div>
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>فلاش كارد سريع</h3>
+          <div class="flash">
+            <div class="card">
+              <div id="flash" class="flip-inner" tabindex="0">
+                <div class="face front">اختاري كلمة</div>
+                <div class="face back">الترجمة</div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button id="flipBtn">اقلب</button>
+                <button id="playBtn">نطق</button>
+                <button id="addFav">حفظ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <h3>المفضلات</h3>
+          <div id="favs">مفيش حاجة محفوظة</div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <h3>تعليمات سريعة</h3>
+          <ol class="muted">
+            <li>اختاري وحدة وابدأي أول درس.</li>
+            <li>استخدمي الفلاش كارد للمراجعة السريعة.</li>
+            <li>التمارين تحفظ النتيجة محليًا — تقدري تصدريها.</li>
+          </ol>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="muted">الصفحة دي HTML واحدة بتحتوي منهج A1. تقدرِ تنشريها على GitHub Pages أو Firebase Hosting.</div>
+    </footer>
+  </div>
+
+  <script>
+    // ======= منهج A1 — بيانات الوحدات والدروس =======
+    // كل وحدة لها مجموعة دروس؛ كل درس يحتوي على كلمات (de/ar/type)، جمل وقواعد، وسؤال للتمرين
+    const CURRICULUM = [
+      {id:'u1',title:'أساسيات & تحيات',desc:'الحروف، التحيات، عبارات الترحيب',lessons:[
+        {id:'u1l1',title:'تحيات ومقدمات',desc:'Hallo, Tschüss, Wie heißt du?',
+         vocab:[{de:'Hallo',ar:'مرحبا',type:'phrase'},{de:'Tschüss',ar:'مع السلامة',type:'phrase'},{de:'Wie heißt du?',ar:'ما اسمك؟',type:'phrase'},{de:'Ich heiße...',ar:'اسمي...',type:'phrase'}],
+         phrases:[{de:'Freut mich',ar:'سعيد بلقائك'}],
+         grammar:[{title:'ضمائر',text:'ich = أنا, du = أنت, er/sie/es = هو/هي/ذلك'}],
+         quiz:{q:'ما معنى Hallo؟',choices:['مع السلامة','مرحبا','نعم'],answer:'مرحبا'} }
+      ]},
+
+      {id:'u2',title:'الأعداد & الوقت',desc:'1-100، السؤال عن الوقت، أيام الأسبوع',lessons:[
+        {id:'u2l1',title:'الأعداد 1-20',desc:'أهم الأعداد',
+         vocab:[{de:'eins',ar:'واحد',type:'number'},{de:'zwei',ar:'اثنين',type:'number'},{de:'drei',ar:'ثلاثة',type:'number'},{de:'zehn',ar:'عشرة',type:'number'}],
+         phrases:[{de:'Wie viel?',ar:'كم؟'}],
+         grammar:[{title:'الأعداد والنطق',text:'الأعداد تُستخدم مع الأسماء بلا أداة تعريف.'}],
+         quiz:{q:'ما معنى drei؟',choices:['واحد','ثلاثة','عشرة'],answer:'ثلاثة'} }
+      ]},
+
+      {id:'u3',title:'العائلة',desc:'أسماء أفراد العيلة، العلاقات',lessons:[
+        {id:'u3l1',title:'أفراد العيلة',desc:'Vater, Mutter, Bruder',
+         vocab:[{de:'die Mutter',ar:'الأم',type:'nouns'},{de:'der Vater',ar:'الأب',type:'nouns'},{de:'der Bruder',ar:'الأخ',type:'nouns'},{de:'die Schwester',ar:'الأخت',type:'nouns'}],
+         phrases:[{de:'Das ist mein Bruder',ar:'هذا أخي'}],
+         grammar:[{title:'مذكّر/مؤنث',text:'der = مذكر, die = مؤنث, das = محايد'}],
+         quiz:{q:'أداة التعريف لِـ Mutter؟',choices:['der','die','das'],answer:'die'} }
+      ]},
+
+      {id:'u4',title:'الطعام والشراب',desc:'أسماء أكل ومشروبات، في المطعم',lessons:[
+        {id:'u4l1',title:'أكل ومشروبات',desc:'Apfel, Brot, Wasser',
+         vocab:[{de:'das Brot',ar:'الخبز',type:'food'},{de:'der Apfel',ar:'تفاحة',type:'food'},{de:'das Wasser',ar:'ماء',type:'food'},{de:'die Milch',ar:'حليب',type:'food'}],
+         phrases:[{de:'Ich möchte das bitte.',ar:'أريد هذا من فضلك'}],
+         grammar:[{title:'الصيغة من فضلك',text:'Bitte = من فضلك / عفواً'}],
+         quiz:{q:'ما معنى Apfel؟',choices:['ماء','تفاحة','خبز'],answer:'تفاحة'} }
+      ]},
+
+      {id:'u5',title:'المتجر والتسوق',desc:'التسوق، الأسعار، السؤال عن القطع',lessons:[
+        {id:'u5l1',title:'في المتجر',desc:'Wie viel kostet das?',
+         vocab:[{de:'Wie viel kostet das?',ar:'بكام ده؟',type:'phrases'},{de:'Das kostet...',ar:'سعره...',type:'phrases'},{de:'Euro',ar:'يورو',type:'nouns'}],
+         phrases:[{de:'Haben Sie ...?',ar:'هل عندك ...؟'}],
+         grammar:[{title:'أسعار',text:'العبارة Das kostet... تعبر عن السعر.'}],
+         quiz:{q:'ما معنى "Wie viel kostet das?"',choices:['أين المحل؟','كم ثمنه؟','هل تتحدث ألماني؟'],answer:'كم ثمنه؟'} }
+      ]},
+
+      {id:'u6',title:'المواصلات',desc:'وسائل النقل، الاتجاهات، الأسئلة البسيطة',lessons:[
+        {id:'u6l1',title:'المواصلات',desc:'Auto, Bus, Bahn',
+         vocab:[{de:'der Bus',ar:'أتوبيس',type:'nouns'},{de:'das Auto',ar:'سيارة',type:'nouns'},{de:'die Bahn',ar:'القطار',type:'nouns'}],
+         phrases:[{de:'Wo ist der Bahnhof?',ar:'فين المحطة؟'}],
+         grammar:[{title:'أسئلة مكان',text:'Wo + Verb + Subjekt؟'}],
+         quiz:{q:'ما معنى Bus؟',choices:['سيارة','أتوبيس','قطار'],answer:'أتوبيس'} }
+      ]}
+    ];
+
+    // ======= حالة التطبيق ومحليًا =======
+    let state = {unitId:null, lessonId:null, view:'vocab', progress:{} }; // progress stored as {lessonId: {doneWords:[],score:0,total:0}}
+    const MODULES_EL = document.getElementById('modules');
+    const LESSON_AREA = document.getElementById('lessonArea');
+    const LESSON_TITLE = document.getElementById('lessonTitle');
+    const LESSON_SUB = document.getElementById('lessonSub');
+    const CONTENT = document.getElementById('content');
+    const VIEW_MODE = document.getElementById('viewMode');
+    const SEARCH = document.getElementById('search');
+    const PROGRESS_FILL = document.getElementById('progressFill');
+    const PROGRESS_TEXT = document.getElementById('progressText');
+    const FLASH = document.getElementById('flash');
+    const FLIPBTN = document.getElementById('flipBtn');
+    const PLAYBTN = document.getElementById('playBtn');
+    const ADDFAV = document.getElementById('addFav');
+    const FAVS = document.getElementById('favs');
+
+    // تحميل وحفظ التقدّم من localStorage
+    function loadState(){ const v = localStorage.getItem('dms_state'); if(v){ try{state = JSON.parse(v)}catch(e){} }
+      const p = localStorage.getItem('dms_progress'); if(p){ try{state.progress = JSON.parse(p)}catch(e){} }
+      const favs = localStorage.getItem('dms_favs'); if(favs){ try{window.favorites = JSON.parse(favs)}catch(e){window.favorites=[]} } else window.favorites=[]
+    }
+    function saveState(){ localStorage.setItem('dms_state', JSON.stringify(state)); localStorage.setItem('dms_progress', JSON.stringify(state.progress)); localStorage.setItem('dms_favs', JSON.stringify(window.favorites||[])); }
+
+    loadState();
+
+    // ======= رندر الوحدات =======
+    function renderModules(){ MODULES_EL.innerHTML=''; CURRICULUM.forEach(u=>{
+      const el = document.createElement('div'); el.className='module'; el.tabIndex=0; el.innerHTML = `<h4>${u.title}</h4><div class="muted">${u.desc}</div>`;
+      el.addEventListener('click',()=>openUnit(u.id)); MODULES_EL.appendChild(el);
+    }) }
+
+    function openUnit(unitId){ state.unitId = unitId; state.lessonId = CURRICULUM.find(u=>u.id===unitId).lessons[0].id; renderLessonList(unitId); openLesson(state.lessonId); saveState(); }
+
+    function renderLessonList(unitId){ const unit = CURRICULUM.find(u=>u.id===unitId); const listHTML = document.createElement('div'); listHTML.className='lesson-list'; unit.lessons.forEach(les=>{
+      const l = document.createElement('div'); l.className='lesson'; l.tabIndex=0; l.textContent = les.title; l.addEventListener('click',()=>openLesson(les.id)); listHTML.appendChild(l);
+    }); LESSON_AREA.style.display='block'; const old = document.querySelector('#lessonArea .lesson-list'); if(old) old.remove(); LESSON_AREA.appendChild(listHTML); }
+
+    function openLesson(lessonId){ const {unit,lesson} = findLessonById(lessonId); if(!lesson) return; state.lessonId = lessonId; LESSON_TITLE.textContent = lesson.title; LESSON_SUB.textContent = lesson.desc; renderView(); updateProgressUI(); saveState(); }
+
+    function findLessonById(lessonId){ for(const u of CURRICULUM){ for(const l of u.lessons){ if(l.id===lessonId) return {unit:u,lesson:l}; } } return {}; }
+
+    // ======= عرض المحتوى حسب viewMode =======
+    function renderView(){ const mode = VIEW_MODE.value; const q = SEARCH.value.trim().toLowerCase(); const {lesson} = findLessonById(state.lessonId); if(!lesson) return; CONTENT.innerHTML='';
+      if(mode==='vocab'){
+        const grid = document.createElement('div'); grid.className='vocab-grid'; const list = lesson.vocab.filter(x=> x.de.toLowerCase().includes(q) || x.ar.includes(q)); list.forEach(v=>{
+          const c = document.createElement('div'); c.className='vcard'; c.innerHTML = `<div class="de" dir="ltr">${v.de}</div><div class="ar">${v.ar}</div><div style="margin-top:8px;display:flex;gap:6px"><button class="play" data-id="${v.de}">نطق</button><button class="toflash" data-id="${v.de}">فلاش</button></div>`; grid.appendChild(c);
+        }); CONTENT.appendChild(grid);
+      } else if(mode==='phrases'){
+        const list = document.createElement('div'); lesson.phrases.forEach(p=>{ const d = document.createElement('div'); d.className='vcard'; d.innerHTML=`<div class="de" dir="ltr">${p.de}</div><div class="ar">${p.ar}</div><div style="margin-top:8px"><button class="play" data-id="${p.de}">نطق</button></div>`; list.appendChild(d)}); CONTENT.appendChild(list);
+      } else if(mode==='grammar'){
+        lesson.grammar.forEach(g=>{ const d = document.createElement('div'); d.className='card'; d.style.marginBottom='8px'; d.innerHTML = `<h3>${g.title}</h3><p class="muted">${g.text}</p>`; CONTENT.appendChild(d)});
+      } else if(mode==='quiz'){
+        renderQuiz(lesson.quiz);
+      }
+    }
+
+    // ======= Quiz بسيط =======
+    function renderQuiz(quiz){ CONTENT.innerHTML=''; const qBox = document.createElement('div'); qBox.className='card'; qBox.innerHTML = `<div style="font-weight:800">${quiz.q}</div>`; const choices = document.createElement('div'); choices.className='choices'; quiz.choices.forEach(ch=>{ const b = document.createElement('button'); b.className='choice'; b.textContent=ch; b.addEventListener('click',()=>{ b.disabled=true; if(ch===quiz.answer){ b.classList.add('correct'); updateLessonProgress(quiz, true); speak('Richtig','de-DE') } else { b.classList.add('wrong'); updateLessonProgress(quiz, false); speak('Falsch','de-DE') } Array.from(choices.children).forEach(x=>x.disabled=true); }); choices.appendChild(b) }); qBox.appendChild(choices); CONTENT.appendChild(qBox);
+    }
+
+    // ======= Progress handling =======
+    function updateLessonProgress(item, correct){ const id = state.lessonId; if(!state.progress[id]) state.progress[id] = {total:0,correct:0}; state.progress[id].total++; if(correct) state.progress[id].correct++; saveState(); updateProgressUI(); }
+    function getLessonProgress(id){ const p = state.progress[id]; if(!p) return 0; return Math.round((p.correct / Math.max(1,p.total))*100); }
+    function updateProgressUI(){ const p = getLessonProgress(state.lessonId); PROGRESS_FILL.style.width = p + '%'; PROGRESS_TEXT.textContent = p + '%'; }
+
+    // ======= Flashcard & TTS =======
+    let currentFlash = null;
+    function setFlash(de,ar){ currentFlash = {de,ar}; const front = FLASH.querySelector('.front'); const back = FLASH.querySelector('.back'); front.textContent = de; back.textContent = ar; FLASH.classList.remove('flipped'); }
+
+    FLIPBTN.addEventListener('click', ()=>{ FLASH.classList.toggle('flipped') });
+    FLASH.addEventListener('click', ()=>{ FLASH.classList.toggle('flipped') });
+    PLAYBTN.addEventListener('click', ()=>{ if(!currentFlash) return alert('اختاري كلمة أولًا'); speak(currentFlash.de); });
+
+    function speak(text, lang='de-DE'){ try{ const u = new SpeechSynthesisUtterance(text); u.lang = lang; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){console.warn(e)} }
+
+    // ======= Favorites =======
+    window.favorites = window.favorites || [];
+    function renderFavs(){ if(!window.favorites || window.favorites.length===0){ FAVS.textContent='مفيش حاجة محفوظة'; return } FAVS.innerHTML=''; window.favorites.forEach(f=>{ const d=document.createElement('div'); d.className='vcard'; d.innerHTML = `<div class="de" dir="ltr">${f.de}</div><div class="ar">${f.ar}</div>`; FAVS.appendChild(d); }); }
+
+    ADDFAV.addEventListener('click', ()=>{ if(!currentFlash) return alert('اختاري كلمة للفلاش'); window.favorites.push(currentFlash); saveState(); renderFavs(); });
+
+    // ======= Events delegation for content buttons =======
+    document.addEventListener('click', (e)=>{
+      const p = e.target;
+      if(p.matches('.play')){ const id = p.dataset.id; speak(id); }
+      if(p.matches('.toflash')){ const id = p.dataset.id; // find in current lesson
+        const {lesson} = findLessonById(state.lessonId); const found = lesson.vocab.find(x=>x.de===id) || lesson.phrases.find(x=>x.de===id); if(found) setFlash(found.de,found.ar); }
+    });
+
+    // ======= Search and mode events =======
+    VIEW_MODE.addEventListener('change', ()=>{ renderView(); });
+    SEARCH.addEventListener('input', ()=>{ renderView(); });
+    document.getElementById('resetLesson').addEventListener('click', ()=>{ if(confirm('عايزة تعيدي بيانات التمرين للدرس دا؟')){ delete state.progress[state.lessonId]; saveState(); updateProgressUI(); alert('اتعاد ضبطه') } });
+
+    // ======= Download / Export / Toggle RTL =======
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{ const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='deutsch_mit_sama_A1.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); });
+
+    document.getElementById('exportProgress').addEventListener('click', ()=>{ const data = {progress: state.progress, favs: window.favorites}; const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='dms_progress.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); });
+
+    document.getElementById('toggleDir').addEventListener('click', ()=>{ const html = document.documentElement; if(html.dir==='rtl'){ html.dir='ltr'; html.lang='de'; } else{ html.dir='rtl'; html.lang='ar'; } });
+
+    // ======= Small helpers =======
+    function findDefaultLesson(){ if(state.lessonId) return; const firstUnit = CURRICULUM[0]; state.unitId = firstUnit.id; state.lessonId = firstUnit.lessons[0].id; }
+
+    // ======= Init =======
+    renderModules(); findDefaultLesson(); renderLessonList(state.unitId); openLesson(state.lessonId); renderFavs();
+
+    // Accessibility: flip with keyboard
+    FLASH.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') FLASH.classList.toggle('flipped') });
+
+    // Save on unload
+    window.addEventListener('beforeunload', saveState);
+
+    // ======= Notes for deployment (do not remove):
+    // - للحفظ على GitHub Pages: ارفعي الملف index.html داخل الريبو ثم فعّلي Pages على الفرع main.
+    // - لFirebase: ضعي الملف داخل مجلد public و أضيفي firebase.json مماثل لما احتجتيه سابقاً.
+    // - لاستخدام تسجيل صوتي احترافي: ممكن ترفعي ملفات mp3 لكل كلمة وتعدّلي setFlash للربط مع audio.
+    // ======= End of file =======
+
+  </script>
+</body>
+</html>
